@@ -3,6 +3,12 @@
 ### Building the model
 
 ```python
+from delphi.model.transformer import (
+    Delphi,
+    EmbedConfig,
+    DelphiConfig,
+)
+
 attention_scheme_str = ...
 attention_scheme = parse_attention_scheme(attention_scheme_str)
 
@@ -21,6 +27,53 @@ config = DelphiConfig(
 )
 
 model = Delphi(config)
+```
+
+The following is an exemplar YAML file for domain configuration:
+
+```yaml
+diseases:
+  projector: embed
+  path: diseases
+  predict: true
+
+death:
+  projector: embed
+  path: death
+  predict: true
+
+cv_drugs:
+  projector: embed
+  path: cv_drugs
+  predict: true
+
+ns_drugs:
+  projector: embed
+  path: ns_drugs
+  predict: true
+
+lifestyle:
+  projector: embed
+  path: lifestyle
+  age_jitter: true
+
+hla_alleles:
+  projector: embed
+  path: hla_alleles
+  at_birth: true
+
+sex:
+  projector: embed
+  path: sex
+  at_birth: true
+
+rare_variants:
+  projector: embed
+  path: rare_variants
+  at_birth: true
+
+padding:
+  projector: embed
 ```
 
 ---
@@ -46,6 +99,7 @@ valid_dataset = DelphiDataset(subjects=val_ids,   **dataset_config).to(DEVICE)
 test_dataset  = DelphiDataset(subjects=test_ids,  **dataset_config).to(DEVICE)
     
 dataloaders = [ 
-    DelphiDataloader(d, batch_size=[batch_size, batch_size, batch_size][i]) for i, d in enumerate([train_dataset, valid_dataset, test_dataset]) 
+    DelphiDataloader(d, batch_size=[batch_size, batch_size, batch_size][i]) 
+    for i, d in enumerate([train_dataset, valid_dataset, test_dataset]) 
 ]
 ```
