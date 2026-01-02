@@ -1,6 +1,4 @@
-# Delphi cheatsheet
----
-### Building the model
+## Building the model
 
 ```python
 from delphi.model.transformer import (
@@ -77,7 +75,7 @@ padding:
 ```
 
 ---
-### Loading the data
+## Loading the data
 
 ```python
 # A function return lists of subject IDs
@@ -103,3 +101,5 @@ dataloaders = [
     for i, d in enumerate([train_dataset, valid_dataset, test_dataset]) 
 ]
 ```
+
+## Training the model
